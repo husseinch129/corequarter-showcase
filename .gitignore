@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+**/TestResults/
+**/node_modules/
+**/dist/
+coverage/
+.vs/
+.idea/
+.env
+.env.*
+*.user
+*.sqlite*
+*.db
+*.log
+*.pfx
+*.pem
+*.key
