@@ -10,7 +10,7 @@ namespace Showcase.Tests;
 public sealed class LocationRepositoryTests
 {
     [Fact]
-    public async Task CityLookupScopesSortsAndFiltersRowsBeforeProjecting()
+    public async Task CityLookupReturnsActiveNonDeletedCitiesInNameOrderForOneCountry()
     {
         await using var connection = new SqliteConnection("Data Source=:memory:;Foreign Keys=True");
         await connection.OpenAsync();

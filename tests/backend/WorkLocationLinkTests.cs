@@ -11,7 +11,7 @@ public sealed class WorkLocationLinkTests
     [InlineData("https://www.google.com/maps/place/Example")]
     [InlineData("https://goo.gl/maps/example")]
     [InlineData("https://maps.app.goo.gl/example")]
-    public async Task WorkLocationCreate_AcceptsTrustedGoogleMapsUrls(string url)
+    public async Task AcceptsSupportedMapUrls(string url)
     {
         var result = await new WorkLocationLinkValidator()
             .ValidateAsync(new WorkLocationLink(url));
@@ -24,7 +24,7 @@ public sealed class WorkLocationLinkTests
     [InlineData("https://google.com.evil.example/maps/place/Example")]
     [InlineData("http://maps.google.com/maps/place/Example")]
     [InlineData("https://example.com/maps/place/Example")]
-    public async Task WorkLocationCreate_RejectsUntrustedGoogleMapsUrls(string url)
+    public async Task RejectsUnsupportedMapUrls(string url)
     {
         var result = await new WorkLocationLinkValidator()
             .ValidateAsync(new WorkLocationLink(url));
@@ -32,5 +32,4 @@ public sealed class WorkLocationLinkTests
         Assert.Contains(result.Errors, error =>
             error.ErrorMessage.Contains("trusted Google Maps", StringComparison.OrdinalIgnoreCase));
     }
-
 }

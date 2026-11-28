@@ -6,7 +6,8 @@ type Props = {
   hours: string
   onDirections?: () => void
   mapUrl: string
-} & ({ preview: true } | { preview?: false; phone?: string })
+  preview?: boolean
+}
 
 export function GymMembershipSummary(props: Props) {
   const price = new Intl.NumberFormat('en', { style: 'currency', currency: 'USD' }).format(props.price)

@@ -11,4 +11,16 @@ input { width: 100%; font: inherit; padding: .65rem; border: 1px solid #81948e; 
 button, .motion-button { font: inherit; color: white; background: #155d58; border: none; border-radius: .5rem; padding: .65rem 1rem; width: fit-content; cursor: pointer; }
 :focus-visible { outline: 3px solid #267fa1; outline-offset: 3px; }
 output:empty { display: none; }
-@media (min-width: 40rem) { .cq-card { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; } }
+.cq-card { display: grid; gap: 1.25rem; }
+.cq-card > div { min-width: 0; }
+.cq-card :is(h2, h3, p) { margin: 0; }
+.cq-card > div > * + * { margin-top: .65rem; }
+.cq-card h2 span { font-size: .875rem; font-weight: 400; }
+.cq-card .whitespace-pre-line { white-space: pre-line; overflow-wrap: anywhere; }
+.cq-card > div + div { border-top: 1px solid #cbd7d3; padding-top: 1rem; }
+.cq-card .motion-button { display: inline-flex; align-items: center; min-height: 3rem; text-decoration: none; }
+.cq-card .motion-button:hover { background: #104b47; }
+@media (min-width: 48rem) {
+  .cq-card { grid-template-columns: 3fr 2fr; }
+  .cq-card > div + div { border-top: 0; border-left: 1px solid #cbd7d3; padding: 0 0 0 1.25rem; }
+}

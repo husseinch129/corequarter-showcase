@@ -46,7 +46,7 @@ City slugs are unique within a country and area slugs within a city, among rows 
 
 ## Two boundaries for directions input
 
-The React membership component receives a map URL as a prop. In the private app the provider workspace calls a TypeScript validator on form submission. The backend's work-location validator independently checks the URL when a provider submits an update. Both examine URL structure, scheme, host and path. Neither contacts the destination or resolves a map pin. The standalone preview exercises the client check. The C# tests exercise the server rule separately.
+The React membership component receives a map URL as a prop. In the private app the provider workspace calls a TypeScript validator on form submission. The backend's work-location validator independently checks the URL when a provider submits an update. Both parse the URL, check the scheme and host, and restrict paths on selected hosts. Regional hostnames are matched by suffix shape. Passing that check does not verify domain ownership. See the [exact-host proposal](map-link-allowlist.md). The standalone preview exercises the client check. The C# tests exercise the server rule separately.
 
 ## Error handling
 
